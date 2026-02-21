@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedAI - Hospital Booking Management System</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #00d4ff;
+            --accent-color: #ff6b6b;
+            --success-color: #00c9a7;
+            --warning-color: #ffa500;
+            --dark-bg: #1a1a2e;
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-light: #666666;
+            --border-color: #e0e0e0;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--card-bg);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            /* layered background: local photo + color overlay for contrast */
+            background-image: linear-gradient(135deg, rgba(0,102,204,0.85) 0%, rgba(0,212,255,0.78) 100%), url('assets/hero.jpg');
+            background-size: cover, cover;
+            background-position: center, center;
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* soft vignette to keep text readable on all screens */
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.25) 100%);
+            pointer-events: none;
+        }
+
+        /* Ken-burns effect: scale background image slightly */
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.12;
+            transform-origin: center;
+            animation: kenburns 18s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes kenburns {
+            from { transform: scale(1) translateY(0px); }
+            to { transform: scale(1.06) translateY(-6px); }
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: slideInLeft 0.8s ease;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+        }
+
+        .hero-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            animation: slideInLeft 0.8s ease 0.2s both;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideInLeft 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+
+        .btn-light {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        .btn-light:hover {
+            background-color: var(--light-bg);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Search Section */
+        .search-section {
+            background-color: var(--card-bg);
+            padding: 3rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+
+        .search-input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .search-input-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .search-input-group input,
+        .search-input-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .btn-search {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            background-color: white;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            /* subtle medical-themed background photo with gradient overlay (local asset) */
+            background-image: linear-gradient(135deg, rgba(0,102,204,0.88), rgba(0,212,255,0.7)), url('assets/dashboard.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .dashboard-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.18));
+            pointer-events: none;
+        }
+
+        .dashboard-section .dashboard-header,
+        .dashboard-section .dashboard-grid { position: relative; z-index: 2; }
+
+        /* Parallax effect on scroll (small translate for depth) */
+        .parallax-bg { transform: translateY(0); transition: transform 0.2s linear; }
+
+        .dashboard-header {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Appointments Section */
+        .appointments-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            padding: 5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .appointments-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .appointments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .appointment-card {
+            background-color: #ffffff;
+            border: 1px solid #e8eef7;
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .appointment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 102, 204, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .apt-date-box {
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .apt-info {
+            padding: 1.5rem;
+            border-top: 1px solid #e8eef7;
+        }
+
+        .apt-info h6 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .apt-info p {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .apt-actions {
+            padding: 1rem 1.5rem 1.5rem;
+            border-top: 1px solid #e8eef7;
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .apt-actions .btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .doctor-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .doctor-details h4 {
+            margin-bottom: 0.3rem;
+            color: var(--text-dark);
+        }
+
+        .doctor-details p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .appointment-status {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-confirmed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        /* Doctors Section */
+        .doctors-section {
+            background-color: var(--card-bg);
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .doctors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .doctor-card {
+            background-color: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .doctor-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .doctor-card-content {
+            padding: 1.5rem;
+        }
+
+        .doctor-card-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .doctor-specialty {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .doctor-rating {
+            color: #ffc107;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .doctor-availability {
+            color: var(--success-color);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-book {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-book:hover {
+            background-color: #0052a3;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: #aaa;
+        }
+
+        /* Animations */
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search-container {
+                grid-template-columns: 1fr;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="navbar-container">
+            <div class="logo">MedAI</div>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#doctors">Find Doctors</a></li>
+                <li><a href="#appointments">Appointments</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn btn-secondary">Login</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div>
+            <h1>Smart Hospital Booking Management</h1>
+            <p>Book appointments instantly, consult with AI, and manage your healthcare journey seamlessly.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-light" onclick="showBookingForm()">Book an Appointment</button>
+                <button class="btn btn-outline" onclick="window.location.href='noor.html'">Talk to NOOR AI</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-input-group">
+                <label for="specialty">Specialty</label>
+                <select id="specialty">
+                    <option>Select Specialty</option>
+                    <option>Cardiology</option>
+                    <option>Dermatology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                </select>
+            </div>
+            <div class="search-input-group">
+                <label for="date">Date</label>
+                <input type="date" id="searchDate">
+            </div>
+            <div class="search-input-group">
+                <label for="time">Time</label>
+                <input type="time" id="searchTime">
+            </div>
+            <button class="btn btn-primary btn-search">Search Doctors</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-title">
+            <h2>Why Choose MedAI?</h2>
+            <p>Experience the future of healthcare management</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Booking</h3>
+                <p>Book appointments with our intelligent assistant NOOR, available 24/7.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Instant Confirmation</h3>
+                <p>Get instant appointment confirmations and reminders via WhatsApp.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>24/7 AI Support</h3>
+                <p>Voice, text, and chat support available round the clock.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Mobile Friendly</h3>
+                <p>Access your health records and bookings anytime, anywhere.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏥</div>
+                <h3>Multi-Hospital Network</h3>
+                <p>Choose from a network of trusted hospitals and clinics.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p>Your health data is encrypted and protected with latest security.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="dashboard-header">
+            <h2>Your Healthcare Dashboard</h2>
+            <p>Stay informed and in control of your health appointments</p>
+        </div>
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-number">5</div>
+                <div class="stat-label">Upcoming Appointments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Completed Visits</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Favorite Doctors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointments Section -->
+    <section class="appointments-section" id="appointments">
+        <div class="appointments-container">
+            <div class="section-title">
+                <h2>Your Appointments</h2>
+                <p>View and manage your upcoming healthcare visits</p>
+            </div>
+            <div class="appointments-grid" id="appointmentsList">
+                <div style="text-align: center; padding: 40px; color: #999; grid-column: 1/-1;">
+                    <p>📭 No appointments yet. <a href="#" onclick="showBookingForm(); return false;" style="color: #0066cc; text-decoration: underline;">Book one now!</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Section -->
+    <section class="doctors-section" id="doctors">
+        <div class="doctors-container">
+            <div class="section-title">
+                <h2>Meet Our Doctors</h2>
+                <p>Expert healthcare professionals ready to serve you</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-card-content">
+                        <h4>Dr. Ahmed Hassan</h4>
+                        <p class="doctor-specialty">Cardiologist</p>
+                        <div class="doctor-rating">★★★★★ (4.9)</div>
+                        <p class="doctor-availability">✓ Available Today</p>
+                        <button class="btn btn-book" onclick="showBookingForm()">Book Now</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-card-content">
+                        <h4>Dr. Fatima Mohamed</h4>
+                        <p class="doctor-specialty">Dermatologist</p>
+                        <div class="doctor-rating">★★★★★ (4.8)</div>
+                        <p class="doctor-availability">✓ Available Today</p>
+                        <button class="btn btn-book" onclick="showBookingForm()">Book Now</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👨‍⚕️</div>
+                    <div class="doctor-card-content">
+                        <h4>Dr. Muhammad Khan</h4>
+                        <p class="doctor-specialty">Neurologist</p>
+                        <div class="doctor-rating">★★★★★ (4.7)</div>
+                        <p class="doctor-availability">✓ Available Tomorrow</p>
+                        <button class="btn btn-book" onclick="showBookingForm()">Book Now</button>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image">👩‍⚕️</div>
+                    <div class="doctor-card-content">
+                        <h4>Dr. Aisha Patel</h4>
+                        <p class="doctor-specialty">Gynecologist</p>
+                        <div class="doctor-rating">★★★★★ (4.9)</div>
+                        <p class="doctor-availability">✓ Available Today</p>
+                        <button class="btn btn-book" onclick="showBookingForm()">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About MedAI</h4>
+                <p>Revolutionary healthcare booking system powered by AI to deliver seamless medical services.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#doctors">Find Doctors</a></li>
+                    <li><a href="#appointments">Appointments</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 MedAI Hospital Booking System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        // parallax/scroll handler to slightly move background for depth
+        (function(){
+            const hero = document.querySelector('.hero-section');
+            const dash = document.querySelector('.dashboard-section');
+            function onScroll(){
+                const y = window.scrollY || window.pageYOffset;
+                if (hero) hero.style.backgroundPosition = `center ${Math.max(-20, -y * 0.08)}px`;
+                if (dash) dash.style.backgroundPosition = `center ${Math.max(-20, -y * 0.02)}px`;
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
+
+    <!-- Booking Modal -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Book Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="bookingForm">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full name</label>
+                                <input id="bookName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input id="bookPhone" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input id="bookEmail" type="email" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Age</label>
+                                <input id="bookAge" class="form-control">
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label">Choose Doctor</label>
+                                <select id="bookDept" class="form-select" required>
+                                    <option value="">Select doctor or speciality</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Date</label>
+                                <input id="bookDate" type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Time</label>
+                                <input id="bookTime" type="time" class="form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Fee</label>
+                                <div id="bookFee" class="form-control">—</div>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Notes / Symptoms</label>
+                                <textarea id="bookNotes" class="form-control" rows="3"></textarea>
+                            </div>
+                            <input type="hidden" id="bookDoctorId">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = '/api';
+
+        async function showBookingForm() {
+            try {
+                const res = await fetch('/api/doctors');
+                const doctors = await res.json();
+                const select = document.getElementById('bookDept');
+                select.innerHTML = '<option value="">Select doctor</option>' + doctors.map(d => `<option value="${d.id}" data-fee="${d.fee}">${d.name} — ${d.speciality}</option>`).join('');
+                select.onchange = function() {
+                    const opt = select.options[select.selectedIndex];
+                    const fee = opt ? opt.dataset.fee : null;
+                    document.getElementById('bookFee').textContent = fee ? 'PKR ' + fee : '—';
+                    document.getElementById('bookDoctorId').value = opt ? opt.value : '';
+                };
+                const modal = new bootstrap.Modal(document.getElementById('bookModal'));
+                modal.show();
+            } catch (err) {
+                console.error('Could not load doctors', err);
+                alert('Unable to load booking form.');
+            }
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            try {
+                const payload = {
+                    name: document.getElementById('bookName').value,
+                    phone: document.getElementById('bookPhone').value,
+                    age: document.getElementById('bookAge').value,
+                    departmentId: document.getElementById('bookDoctorId').value,
+                    department: document.getElementById('bookDept').selectedOptions[0]?.text || '',
+                    appointmentDate: document.getElementById('bookDate').value,
+                    appointmentTime: document.getElementById('bookTime').value || '10:00 AM',
+                    symptoms: document.getElementById('bookNotes').value,
+                    status: 'confirmed'
+                };
+                const response = await fetch(API_URL + '/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error('Failed to book');
+                const booking = await response.json();
+                alert(`✓ Appointment confirmed!\n\nBooking ID: ${booking.id}`);
+                const modal = bootstrap.Modal.getInstance(document.getElementById('bookModal'));
+                if (modal) modal.hide();
+                document.getElementById('bookingForm').reset();
+                loadAndDisplayBookings();
+            } catch (error) {
+                console.error('Booking error:', error);
+                alert('Error booking appointment.');
+            }
+        });
+
+        async function loadAndDisplayBookings() {
+            try {
+                const response = await fetch(API_URL + '/bookings');
+                const bookings = await response.json();
+                displayBookings(bookings);
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+            }
+        }
+
+        function displayBookings(bookings) {
+            const grid = document.querySelector('.appointments-grid');
+            if (!bookings || bookings.length === 0) {
+                grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #999;">No bookings yet. Book an appointment to get started!</div>';
+                return;
+            }
+            grid.innerHTML = bookings.map(booking => {
+                const patient = booking.name || 'Unknown';
+                const doctor = booking.department || 'Not assigned';
+                const dateStr = booking.appointmentDate ? new Date(booking.appointmentDate).toLocaleDateString() : 'Unknown Date';
+                const timeStr = booking.appointmentTime || 'Not specified';
+                const avatar = (patient || '--').split(' ').slice(0, 2).map(n => n[0] || '').join('').toUpperCase();
+                return `
+                <div class="appointment-card">
+                    <div class="doctor-info">
+                        <div class="doctor-avatar">${avatar}</div>
+                        <div class="doctor-details">
+                            <h4>${doctor}</h4>
+                            <p>${patient}</p>
+                        </div>
+                    </div>
+                    <div style="padding: 0 1.5rem;">
+                        <p>📅 ${dateStr}, ${timeStr}</p>
+                    </div>
+                    <span class="appointment-status status-confirmed">Confirmed</span>
+                </div>
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('load', loadAndDisplayBookings);
+    </script>
+</body>
+</html>

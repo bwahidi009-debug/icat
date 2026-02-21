@@ -1,0 +1,120 @@
+[
+  {
+    "id": "m_1771475988796",
+    "user": "find doctors",
+    "assistant": "Here are some doctors I can recommend.",
+    "timestamp": "2026-02-19T04:39:48.796Z",
+    "meta": {
+      "intent": "find_doctor",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771475999504",
+    "user": "book and appointment",
+    "assistant": "I can help you book. I need: name, date, specialty.",
+    "timestamp": "2026-02-19T04:39:59.504Z",
+    "meta": {
+      "intent": "book",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771476017206",
+    "user": "view appointments",
+    "assistant": "Please provide patient name or phone to look up appointments.",
+    "timestamp": "2026-02-19T04:40:17.206Z",
+    "meta": {
+      "intent": "view_appointments",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771476021396",
+    "user": "ali",
+    "assistant": "I can help with appointments, doctors, records, and prescriptions. How can I help?",
+    "timestamp": "2026-02-19T04:40:21.396Z",
+    "meta": {
+      "intent": "general",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771478962246",
+    "user": "booking appointment",
+    "assistant": "I can help you book. I need: name, date, specialty.",
+    "timestamp": "2026-02-19T05:29:22.246Z",
+    "meta": {
+      "intent": "book",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771478976216",
+    "user": "Find a doctor",
+    "assistant": "Here are some doctors I can recommend.",
+    "timestamp": "2026-02-19T05:29:36.216Z",
+    "meta": {
+      "intent": "find_doctor",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771478992293",
+    "user": "who doctors",
+    "assistant": "Here are some doctors I can recommend.",
+    "timestamp": "2026-02-19T05:29:52.293Z",
+    "meta": {
+      "intent": "find_doctor",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771479131597",
+    "user": "which model are you based on",
+    "assistant": "I can help with appointments, doctors, records, and prescriptions. How can I help?",
+    "timestamp": "2026-02-19T05:32:11.597Z",
+    "meta": {
+      "intent": "general",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771479162038",
+    "user": "i want an appointment with a dermatologist",
+    "assistant": "I can help you book. I need: name, date, specialty.",
+    "timestamp": "2026-02-19T05:32:42.038Z",
+    "meta": {
+      "intent": "book",
+      "entities": {}
+    }
+  },
+  {
+    "id": "m_1771479185848",
+    "user": "slot_submission",
+    "assistant": "I can help with appointments, doctors, records, and prescriptions. How can I help?",
+    "timestamp": "2026-02-19T05:33:05.848Z",
+    "meta": {
+      "intent": "general",
+      "entities": {
+        "name": "abc",
+        "date": "2026-12-12",
+        "specialty": "skin"
+      }
+    }
+  },
+  {
+    "id": "m_1771479192524",
+    "user": "slot_submission",
+    "assistant": "I can help with appointments, doctors, records, and prescriptions. How can I help?",
+    "timestamp": "2026-02-19T05:33:12.524Z",
+    "meta": {
+      "intent": "general",
+      "entities": {
+        "name": "abc",
+        "date": "2026-12-12",
+        "specialty": "skin"
+      }
+    }
+  }
+]
