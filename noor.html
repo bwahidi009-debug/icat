@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOR AI - MedAI Assistant</title>
+
+<!-- Zapier Chatbot Script -->
+<script async type="module"
+src="https://interfaces.zapier.com/assets/web-components/zapier-interfaces/zapier-interfaces.esm.js"></script>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+}
+
+body{
+        background:#f4f7fb;
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+}
+
+/* HEADER */
+.header{
+        background:white;
+        padding:14px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+
+.logo{
+        font-weight:700;
+        font-size:20px;
+        color:#1b75d0;
+}
+
+.nav a{
+        margin-left:25px;
+        text-decoration:none;
+        color:#333;
+        font-weight:500;
+}
+
+/* MAIN CHAT AREA */
+.chat-container{
+        flex:1;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:25px;
+}
+
+.chat-box{
+        width:100%;
+        max-width:1000px;
+        height:78vh;
+        background:white;
+        border-radius:18px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.08);
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+}
+
+/* Chat Header */
+.chat-title{
+        background:linear-gradient(135deg,#1b75d0,#27c2d1);
+        color:white;
+        padding:18px 25px;
+        font-weight:600;
+        font-size:18px;
+}
+
+/* Chatbot wrapper */
+.bot-area{
+        flex:1;
+        background:#f7f9fc;
+        padding:10px;
+}
+
+/* Make chatbot fill area */
+zapier-interfaces-chatbot-embed{
+        width:100%;
+        height:100%;
+        border:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+        <div class="logo">MedAI</div>
+        <div class="nav">
+                <a href="/">Home</a>
+                <a href="/find-doctors">Find Doctors</a>
+                <a href="/dashboard">Dashboard</a>
+        </div>
+</div>
+
+<!-- CHAT SECTION -->
+<div class="chat-container">
+        <div class="chat-box">
+
+                <div class="chat-title">
+                        🤖 NOOR AI Healthcare Assistant
+                </div>
+
+                <div class="bot-area">
+                        <zapier-interfaces-chatbot-embed
+                                is-popup="false"
+                                chatbot-id="cmlui22z700e7iv0m8gipqxxr">
+                        </zapier-interfaces-chatbot-embed>
+                </div>
+
+        </div>
+</div>
+
+</body>
+</html>
